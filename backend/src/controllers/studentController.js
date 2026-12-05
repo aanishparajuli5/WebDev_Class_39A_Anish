@@ -4,7 +4,7 @@ export function getStudents(req, res) {
   const { course } = req.query;
 
   if (course) {
-    const filtered = students.find(
+    const filtered = students.filter(
       (s) => s.course.toLowerCase() === course.toLowerCase(),
     );
     return res.json(filtered);
@@ -24,7 +24,7 @@ export function getStudentsById(req, res) {
 }
 
 export function createStudent(req, res) {
-  const { name, course } = req.body;
+  const { name, course } = req.body ?? {};
   if (!name || !course) {
     return res.status(400).json({ message: "Name and course are required" });
   }
@@ -35,7 +35,7 @@ export function createStudent(req, res) {
 
 export function updateStudent(req,res) {
   const id = Number(req.params.id);
-  const { name, course } = req.body;
+  const { name, course } = req.body ?? {};
 
   const student = students.find((s) => s.id === id);
 
